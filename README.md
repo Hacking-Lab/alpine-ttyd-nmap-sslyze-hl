@@ -5,7 +5,7 @@ Alpine Docker Image with ttyd-hl
 - socat
 - sslyze
 
-This image extends `hackinglab/alpine-base-hl:3.2` with a browser-accessible ttyd shell and network/security tooling.
+This image extends `hackinglab/alpine-base-hl:latest` with a browser-accessible ttyd shell and network/security tooling.
 
 The bundled `libwebsockets-config.cmake` keeps ttyd linked against Alpine's libwebsockets package with libuv support. Without that, ttyd can fail at startup with `libwebsockets context creation failed`.
 
@@ -34,6 +34,8 @@ services:
 ```
 
 ## Maintenance
+
+The Dockerfile pins the multi-platform base digest, ttyd commit and SSLyze release. Refresh these pins when updating. Use `docker build --pull --no-cache .` to refresh Alpine packages and compatible Python dependencies. Flag deployment hooks are inherited from the base image.
 
 Build and publish multi-architecture images with:
 
